@@ -35,9 +35,22 @@ X always opens. Type `q` to give up.
 | (none) | You play X against the computer |
 | `--mark O` | You play O, the computer opens as X |
 | `--two-player` | Two people at the same keyboard, no computer |
+| `--log PATH` | Where finished games are appended (default `~/.tictactoe/games.log`) |
+| `--player NAME` | The name recorded in the log (default `anonymous`) |
 
 The computer searches the game out to the end rather than guessing, so it will
 never lose. A draw against it is a win.
+
+## Game log
+
+A finished game appends one tab-separated line to the log: the outcome (`X`,
+`O` or `draw`), the cells played in order as numbered on screen, and the
+player's name. A game that is given up is not logged. If the file cannot be
+written, a message goes to stderr and the game's result is unaffected.
+
+```
+X	1 4 2 5 3	Ada
+```
 
 ## Tests
 
@@ -51,7 +64,7 @@ Or, with pytest already installed:
 python -m pytest
 ```
 
-Fifty-two tests, well under a second. They cover the board, every winning line,
+Sixty-one tests, well under a second. They cover the board, every winning line,
 the legality of a move, the opponent and the terminal loop.
 
 ## Layout
